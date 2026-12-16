@@ -10,7 +10,7 @@ MODEL_ID= "gemini-3.5-flash-lite"
 url=f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL_ID}:generateContent"
 headers={
     "Content_Type":"application/json",
-    "x-goog-api-key":api,
+    "x-goog-api-key":API,
 }
 while True:
     prompt=input("Chat: ")
