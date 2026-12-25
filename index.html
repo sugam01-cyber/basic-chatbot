@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Outer container for the whole chat UI -->
+  <div class="chat-app">
+
+    <!-- Top bar -->
+    <header class="chat-header">
+      <h1>AI Chat</h1>
+    </header>
+
+    <!-- JS target #1: append new .message elements here -->
+    <main class="chat-messages" aria-live="polite">
+      <div class="message message--ai">
+        <p>Hello. How can I help you today?</p>
+      </div>
+
+      <div class="message message--user">
+        <p>Can you explain HTTP statelessness briefly?</p>
+      </div>
+
+      <div class="message message--ai">
+        <p>Each request is independent; the server does not retain session state between requests without mechanisms like cookies or tokens.</p>
+      </div>
+
+      <!-- JS target #2: show/hide this while waiting for a reply -->
+      <div class="message message--ai message--typing" aria-label="AI is typing">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </main>
+
+    <!-- JS target #3: listen for "submit" on this form -->
+    <form class="chat-input-bar" action="#" method="post">
+      <label for="prompt" class="sr-only">Message</label>
+      <!-- JS target #4: read input.value and clear it after sending -->
+      <input
+        id="prompt"
+        name="prompt"
+        type="text"
+        placeholder="Type a message..."
+        autocomplete="off"
+      />
+      <button type="submit">Send</button>
+    </form>
+
+  </div>
+</body>
+</html>
