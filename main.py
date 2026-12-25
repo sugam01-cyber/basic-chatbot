@@ -1,9 +1,15 @@
 from api import API
 from fastapi import FastAPI
-from pydantic import BaseModel
 import requests
 
+from pydantic import BaseModel
+from database import connection,create_db,post_data,fetch_data
+
 #make a basemodel for user prompts //backend input validation
+
+class Prompts(BaseModel):#for expected input
+    question:str
+
 
 
 app=FastAPI()
@@ -15,24 +21,26 @@ headers={
 }
 
 @app.post("/posting_prompt")
-def giving_prompt(prompts:str): #expects prompt and sends requests and returns response in JSON format
+def posting_prompt(prompts:Prompts): #expects prompt and sends requests and returns response in JSON format
     payload={
         "contents":[
             {
                 "parts":[
-                    {"text":prompts}
+                    {"text":prompts.question}
                 ]
             }
         ]
     }
     r = requests.post(url, headers=headers, json=payload)
     response=r.json()
-    return response
+    response1=response["candidates"][0]["content"]["parts"][0]["text"]
+    post_data(prompts.question,response1)
+    return {"question": prompts.question, "answer": response1}
 
 @app.get("/fetching_response")
 def get_response():
-    response_for_get=giving_prompt()
-    return response_for_get
+    all_data=fetch_data()
+    return {"message":all_data}
 
 
 
